@@ -1,0 +1,11 @@
+cd "/Users/lakshit/Desktop/Garage Kitchen/backend"
+
+cat << 'EOF' > .gitignore
+node_modules/
+.env
+.env.*
+!.env.example
+data/signups-junction.json
+.DS_Store
+*.log
+EOF
