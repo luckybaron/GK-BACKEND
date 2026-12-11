@@ -80,7 +80,7 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ error: 'Internal server error.' });
 });
 
-const PORT = Number(process.env.PORT) || 5002;
+const PORT = Number(process.env.PORT) || 5013;
 const server = app.listen(PORT, () => {
   console.log(`Garage Kitchen backend running on port ${PORT}`);
 });
