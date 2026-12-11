@@ -18,13 +18,15 @@ function getTransporter() {
   }
 
   transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user: emailUser, pass: emailPass },
-    // Fail fast, hang nahi hoga agar port blocked hai
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
-  });
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true,
+  family: 4, // IPv4 force
+  auth: { user: emailUser, pass: emailPass },
+  connectionTimeout: 15000,
+  greetingTimeout: 15000,
+  socketTimeout: 20000,
+});
 
   return transporter;
 }
