@@ -81,8 +81,51 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = Number(process.env.PORT) || 5013;
+const PING_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
+
+function getPingUrl() {
+  const baseUrl =
+    process.env.RENDER_EXTERNAL_URL ||
+    process.env.PUBLIC_API_URL ||
+    process.env.API_URL ||
+    `http://127.0.0.1:${PORT}`;
+  return `${String(baseUrl).replace(/\/+$/, '')}/health`;
+}
+
+function startKeepAlivePing() {
+  if (process.env.DISABLE_KEEPALIVE === 'true') return null;
+
+  const pingUrl = getPingUrl();
+
+  const pingOnce = async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(pingUrl, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        console.warn(`[keep-alive] Ping ${pingUrl} returned status ${res.status}`);
+      }
+    } catch (err) {
+      console.warn(`[keep-alive] Ping ${pingUrl} failed:`, err?.message || err);
+    } finally {
+      clearTimeout(timeout);
+    }
+  };
+
+  const timer = setInterval(pingOnce, PING_INTERVAL_MS);
+  if (typeof timer.unref === 'function') {
+    timer.unref();
+  }
+  return timer;
+}
+
 const server = app.listen(PORT, () => {
   console.log(`Garage Kitchen backend running on port ${PORT}`);
+  startKeepAlivePing();
 });
 
 server.on('error', (err) => {
