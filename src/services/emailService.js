@@ -1,6 +1,3 @@
-JavaScript
-emailService
- · JS
 const { getTransporter } = require('../config/mailer');
  
 const RESEND_API_URL = 'https://api.resend.com/emails';
