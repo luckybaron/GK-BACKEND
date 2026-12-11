@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const cors = require('cors');
 
 const { globalLimiter } = require('./src/middleware/rateLimit');
-const otpRoutes = require('./src/routes/otp');
+const signupRoutes = require('./src/routes/otp'); // agar file ka naam signup.js hai toh './src/routes/signup' kar dena
 const eventsRoutes = require('./src/routes/events');
 const fetchRoutes = require('./src/routes/fetch');
 
@@ -61,7 +61,7 @@ app.get('/health', (req, res) => {
   res.json({ ok: true, service: 'garage-kitchen-api' });
 });
 
-app.use('/api/otp', otpRoutes);
+app.use('/api', signupRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/fetch', fetchRoutes);
 
